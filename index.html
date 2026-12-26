@@ -1,0 +1,112 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Customer Churn Investigation project using Python and exploratory data analysis.">
+  <title>Customer Churn Investigation</title>
+  <style>
+    :root { --ink:#172033; --muted:#5d687c; --blue:#3157d5; --pale:#f3f6ff; --line:#e5e9f2; }
+    * { box-sizing:border-box; }
+    body { margin:0; font-family:Arial, Helvetica, sans-serif; color:var(--ink); background:#fff; line-height:1.6; }
+    header { background:linear-gradient(135deg,#172554,#3157d5); color:white; padding:68px 22px 58px; }
+    .wrap { max-width:1000px; margin:auto; }
+    .eyebrow { text-transform:uppercase; letter-spacing:.12em; font-size:.78rem; font-weight:700; opacity:.85; }
+    h1 { font-size:clamp(2.2rem,6vw,4rem); line-height:1.08; margin:14px 0; }
+    header p { max-width:680px; font-size:1.12rem; color:#e4eaff; }
+    .actions { display:flex; flex-wrap:wrap; gap:12px; margin-top:25px; }
+    .btn { display:inline-block; padding:11px 17px; border-radius:9px; background:white; color:#203b9b; text-decoration:none; font-weight:700; }
+    .btn.alt { background:transparent; color:white; border:1px solid #aebeff; }
+    main { padding:38px 22px 60px; }
+    section { margin:0 0 34px; }
+    h2 { font-size:1.55rem; margin:0 0 12px; }
+    .muted { color:var(--muted); }
+    .stats { display:grid; grid-template-columns:repeat(auto-fit,minmax(180px,1fr)); gap:14px; margin-top:-4px; }
+    .stat, .panel { border:1px solid var(--line); border-radius:14px; padding:20px; background:white; }
+    .stat strong { display:block; font-size:2rem; color:var(--blue); line-height:1.2; }
+    .stat span { color:var(--muted); font-size:.94rem; }
+    .grid { display:grid; grid-template-columns:repeat(auto-fit,minmax(240px,1fr)); gap:14px; }
+    .panel h3 { margin:0 0 7px; font-size:1.05rem; }
+    ul { padding-left:21px; margin:8px 0; }
+    .notice { background:var(--pale); border-left:4px solid var(--blue); padding:15px 18px; border-radius:8px; color:#26345d; }
+    a { color:var(--blue); }
+    footer { border-top:1px solid var(--line); padding:22px; color:var(--muted); text-align:center; font-size:.9rem; }
+    @media(max-width:560px) { header { padding:48px 20px; } main { padding:30px 18px 45px; } }
+  </style>
+</head>
+<body>
+<header>
+  <div class="wrap">
+    <div class="eyebrow">Data analysis project</div>
+    <h1>Customer Churn<br>Investigation</h1>
+    <p>An exploratory analysis of customer churn patterns, using Python to inspect customer data, summarize findings and identify areas a business could investigate to improve retention.</p>
+    <div class="actions">
+      <a class="btn" href="Customer_Churn_Investigation.ipynb">View Jupyter Notebook</a>
+      <a class="btn alt" href="Customer_Churn_Ready_Made_Submission.zip">Project documents (ZIP)</a>
+    </div>
+  </div>
+</header>
+<main class="wrap">
+  <section>
+    <h2>Project at a glance</h2>
+    <p class="muted">The notebook analysis reports the following customer counts and churn rate.</p>
+    <div class="stats">
+      <div class="stat"><strong>600</strong><span>Total customer records</span></div>
+      <div class="stat"><strong>275</strong><span>Customers recorded as churned</span></div>
+      <div class="stat"><strong>45.83%</strong><span>Overall churn rate</span></div>
+    </div>
+  </section>
+
+  <section>
+    <h2>Project objectives</h2>
+    <div class="grid">
+      <div class="panel"><h3>Understand the data</h3><p class="muted">Inspect the dataset structure, columns, data types and summary statistics.</p></div>
+      <div class="panel"><h3>Examine data quality</h3><p class="muted">Check missing values and duplicate records before interpreting the data.</p></div>
+      <div class="panel"><h3>Explore churn</h3><p class="muted">Summarize customer churn and consider business areas for further investigation.</p></div>
+    </div>
+  </section>
+
+  <section>
+    <h2>Dataset overview</h2>
+    <div class="panel">
+      <p>The notebook describes a dataset with <strong>600 records</strong> and <strong>8 columns</strong>. The fields include customer ID, tenure months, monthly charges, contract type, internet service, technical support, churn status and churn flag.</p>
+      <div class="notice"><strong>Data-quality note:</strong> The notebook inspection identified 67 missing values in the <code>internet_service</code> column. This should be considered when interpreting analyses involving that field.</div>
+    </div>
+  </section>
+
+  <section>
+    <h2>Tools used</h2>
+    <div class="panel">
+      <p>Python · Jupyter Notebook · Pandas · NumPy · Matplotlib · Seaborn</p>
+    </div>
+  </section>
+
+  <section>
+    <h2>Recommendations to investigate</h2>
+    <div class="panel">
+      <ul>
+        <li>Monitor customers who may be at higher risk of leaving.</li>
+        <li>Review customer contract preferences.</li>
+        <li>Evaluate the quality of technical support.</li>
+        <li>Investigate customer concerns about pricing.</li>
+        <li>Monitor customer satisfaction over time.</li>
+      </ul>
+      <p class="muted">These are suggested business follow-up areas, not proven causes of churn.</p>
+    </div>
+  </section>
+
+  <section>
+    <h2>Project files</h2>
+    <div class="panel">
+      <ul>
+        <li><a href="Customer_Churn_Investigation.ipynb">Jupyter Notebook</a></li>
+        <li><a href="Customer_Churn_Ready_Made_Submission.zip">Prepared project documents (ZIP)</a></li>
+        <li><a href="README.md">README</a></li>
+      </ul>
+      <p class="muted">If a file link does not open, check that the file has been uploaded to the same GitHub repository and that its filename matches exactly.</p>
+    </div>
+  </section>
+</main>
+<footer>Customer Churn Investigation · Student project portfolio</footer>
+</body>
+</html>
