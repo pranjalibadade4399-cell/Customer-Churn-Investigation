@@ -1,22 +1,23 @@
 Customer Churn Investigation
 
+A data analytics project designed to analyze customer churn, understand customer behavior, and identify opportunities to improve customer retention.
+
+Live Project
+
+"Click here to view Customer Churn Investigation" (https://pranjalibadade4399-cell.github.io/Customer-Churn-Investigation/)
+
 Project Overview
 
-This project analyzes customer churn data to understand customer behavior and identify factors associated with customers leaving a service.
+This project explores customer churn using Python and Exploratory Data Analysis (EDA).
 
-Dataset Information
+Key Results
 
-- Total records: 600
-- Total columns: 8
-- Missing values: 67 in "internet_service"
+- Total Customers: 600
+- Churned Customers: 275
+- Retained Customers: 325
+- Overall Churn Rate: 45.83%
 
-Key Findings
-
-- Total customers: 600
-- Churned customers: 275
-- Overall churn rate: 45.83%
-
-Tools and Technologies
+Tools Used
 
 - Python
 - Pandas
@@ -25,25 +26,11 @@ Tools and Technologies
 - Seaborn
 - Jupyter Notebook
 
-Project Work
-
-- Data loading and inspection
-- Exploratory Data Analysis (EDA)
-- Customer churn analysis
-- Business recommendations
-
-Recommendations
-
-- Monitor customers who may be at risk of leaving.
-- Review customer contract preferences.
-- Improve technical support.
-- Investigate pricing concerns.
-- Monitor customer satisfaction.
-
 Project Files
 
-- Customer_Churn_Investigation.ipynb
-- Customer_Churn_Ready_Made_Submission.zip
+- Customer Churn Investigation Notebook
+- Project Dashboard
+- Project Documentation
 
 Author
 
