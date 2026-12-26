@@ -4,7 +4,7 @@ A data analytics project designed to analyze customer churn, understand customer
 
 Live Project
 
-"Click here to view Customer Churn Investigation" (https://pranjalibadade4399-cell.github.io/Customer-Churn-Investigation/)
+ https://pranjalibadade4399-cell.github.io/Customer-Churn-Investigation/
 
 Project Overview
 
