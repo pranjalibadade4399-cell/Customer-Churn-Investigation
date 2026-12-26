@@ -3,110 +3,82 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="description" content="Customer Churn Investigation project using Python and exploratory data analysis.">
-  <title>Customer Churn Investigation</title>
-  <style>
-    :root { --ink:#172033; --muted:#5d687c; --blue:#3157d5; --pale:#f3f6ff; --line:#e5e9f2; }
-    * { box-sizing:border-box; }
-    body { margin:0; font-family:Arial, Helvetica, sans-serif; color:var(--ink); background:#fff; line-height:1.6; }
-    header { background:linear-gradient(135deg,#172554,#3157d5); color:white; padding:68px 22px 58px; }
-    .wrap { max-width:1000px; margin:auto; }
-    .eyebrow { text-transform:uppercase; letter-spacing:.12em; font-size:.78rem; font-weight:700; opacity:.85; }
-    h1 { font-size:clamp(2.2rem,6vw,4rem); line-height:1.08; margin:14px 0; }
-    header p { max-width:680px; font-size:1.12rem; color:#e4eaff; }
-    .actions { display:flex; flex-wrap:wrap; gap:12px; margin-top:25px; }
-    .btn { display:inline-block; padding:11px 17px; border-radius:9px; background:white; color:#203b9b; text-decoration:none; font-weight:700; }
-    .btn.alt { background:transparent; color:white; border:1px solid #aebeff; }
-    main { padding:38px 22px 60px; }
-    section { margin:0 0 34px; }
-    h2 { font-size:1.55rem; margin:0 0 12px; }
-    .muted { color:var(--muted); }
-    .stats { display:grid; grid-template-columns:repeat(auto-fit,minmax(180px,1fr)); gap:14px; margin-top:-4px; }
-    .stat, .panel { border:1px solid var(--line); border-radius:14px; padding:20px; background:white; }
-    .stat strong { display:block; font-size:2rem; color:var(--blue); line-height:1.2; }
-    .stat span { color:var(--muted); font-size:.94rem; }
-    .grid { display:grid; grid-template-columns:repeat(auto-fit,minmax(240px,1fr)); gap:14px; }
-    .panel h3 { margin:0 0 7px; font-size:1.05rem; }
-    ul { padding-left:21px; margin:8px 0; }
-    .notice { background:var(--pale); border-left:4px solid var(--blue); padding:15px 18px; border-radius:8px; color:#26345d; }
-    a { color:var(--blue); }
-    footer { border-top:1px solid var(--line); padding:22px; color:var(--muted); text-align:center; font-size:.9rem; }
-    @media(max-width:560px) { header { padding:48px 20px; } main { padding:30px 18px 45px; } }
-  </style>
+  <title>Customer Churn | Investigation Dashboard</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css">
+  <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/papaparse@5.4.1/papaparse.min.js"></script>
 </head>
 <body>
-<header>
-  <div class="wrap">
-    <div class="eyebrow">Data analysis project</div>
-    <h1>Customer Churn<br>Investigation</h1>
-    <p>An exploratory analysis of customer churn patterns, using Python to inspect customer data, summarize findings and identify areas a business could investigate to improve retention.</p>
-    <div class="actions">
-      <a class="btn" href="Customer_Churn_Investigation.ipynb">View Jupyter Notebook</a>
-      <a class="btn alt" href="Customer_Churn_Ready_Made_Submission.zip">Project documents (ZIP)</a>
-    </div>
+  <div class="app-shell">
+    <aside class="sidebar">
+      <div class="brand"><div class="brand-mark">CC</div><div><strong>ChurnScope</strong><small>Customer intelligence</small></div></div>
+      <div class="side-label">WORKSPACE</div>
+      <a class="nav-item active" href="#overview"><span>▦</span> Overview</a>
+      <a class="nav-item" href="#analysis"><span>◫</span> Churn analysis</a>
+      <a class="nav-item" href="#data"><span>⇧</span> Upload data</a>
+      <div class="sidebar-note"><span class="status-dot"></span><div><b>Project status</b><small>Investigation dashboard</small></div></div>
+      <div class="sidebar-footer">CUSTOMER CHURN<br><span>INVESTIGATION PROJECT</span></div>
+    </aside>
+
+    <main class="main">
+      <header class="topbar">
+        <div><div class="eyebrow">CUSTOMER ANALYTICS / OVERVIEW</div><h1>Churn investigation</h1><p class="subhead">Understand customer attrition and uncover opportunities to improve retention.</p></div>
+        <div class="top-actions"><span class="live-pill"><i></i> Project summary</span><button class="button secondary" id="resetBtn">Reset view</button></div>
+      </header>
+
+      <section class="notice" id="dataNotice"><div class="notice-icon">i</div><div><b>Project summary loaded</b><p>Headline figures below come from the project README. Upload your customer CSV to explore category-level patterns and refresh the charts.</p></div></section>
+
+      <section id="overview">
+        <div class="section-heading"><div><h2>At a glance</h2><p>Key indicators from the investigation</p></div><span class="source-tag" id="sourceTag">README summary</span></div>
+        <div class="kpi-grid">
+          <article class="kpi-card"><div class="kpi-top"><span>Total customers</span><span class="kpi-icon blue">♙</span></div><div class="kpi-value" id="totalKpi">600</div><div class="kpi-foot">Records in project dataset</div></article>
+          <article class="kpi-card"><div class="kpi-top"><span>Churned customers</span><span class="kpi-icon coral">↗</span></div><div class="kpi-value" id="churnKpi">275</div><div class="kpi-foot">Customers marked as churned</div></article>
+          <article class="kpi-card"><div class="kpi-top"><span>Overall churn rate</span><span class="kpi-icon amber">%</span></div><div class="kpi-value" id="rateKpi">45.83%</div><div class="kpi-foot">Churned customers / total</div></article>
+          <article class="kpi-card"><div class="kpi-top"><span>Missing values</span><span class="kpi-icon violet">!</span></div><div class="kpi-value" id="missingKpi">67</div><div class="kpi-foot">Reported in internet_service</div></article>
+        </div>
+      </section>
+
+      <section class="chart-grid" id="analysis">
+        <article class="panel chart-panel">
+          <div class="panel-heading"><div><h3>Customer churn split</h3><p>Churned vs. retained customers</p></div><span class="mini-label">CUSTOMER STATUS</span></div>
+          <div class="chart-wrap doughnut-wrap"><canvas id="churnChart" aria-label="Customer churn split chart"></canvas><div class="chart-center"><b id="chartTotal">600</b><span>customers</span></div></div>
+          <div class="legend-row"><span><i class="legend-dot coral-dot"></i> Churned <b id="churnLegend">275</b></span><span><i class="legend-dot blue-dot"></i> Retained <b id="retainedLegend">325</b></span></div>
+        </article>
+        <article class="panel chart-panel">
+          <div class="panel-heading"><div><h3>Churn by category</h3><p id="categoryCaption">Upload a CSV to explore a category</p></div><select id="categorySelect" aria-label="Choose category" disabled><option value="">Choose column</option></select></div>
+          <div class="bar-wrap"><canvas id="categoryChart" aria-label="Churn by category chart"></canvas></div>
+          <div class="empty-hint" id="categoryEmpty">Category insights will appear after you upload your customer CSV.</div>
+        </article>
+      </section>
+
+      <section class="panel upload-panel" id="data">
+        <div class="upload-copy"><div class="upload-icon">⇧</div><div><div class="eyebrow">BRING YOUR DATA</div><h2>Explore your own customer records</h2><p>Upload a CSV file to calculate the dashboard metrics and build category-level churn charts. Your file is processed in this browser and is not sent to a server.</p></div></div>
+        <label class="upload-button button primary" for="csvInput">Choose CSV file</label>
+        <input type="file" id="csvInput" accept=".csv,text/csv" hidden>
+        <div class="upload-meta" id="uploadMeta">Expected: one row per customer and a churn/status column (for example, <code>Churn</code>).</div>
+        <div class="error-message" id="errorMessage" role="alert"></div>
+      </section>
+
+      <section class="bottom-grid">
+        <article class="panel insight-panel"><div class="panel-heading"><div><h3>Investigation takeaways</h3><p>Recommendations from the project README</p></div><span class="mini-label">NEXT STEPS</span></div>
+          <ul class="insight-list">
+            <li><span class="insight-number">01</span><div><b>Monitor at-risk customers</b><p>Build a regular process to identify customers showing signs of leaving.</p></div></li>
+            <li><span class="insight-number">02</span><div><b>Review contract preferences</b><p>Investigate whether contract options are connected with customer retention.</p></div></li>
+            <li><span class="insight-number">03</span><div><b>Improve support and pricing</b><p>Review technical support experiences and investigate pricing concerns.</p></div></li>
+          </ul>
+        </article>
+        <article class="panel about-panel"><div class="panel-heading"><div><h3>About this project</h3><p>Customer Churn Investigation</p></div></div>
+          <div class="about-row"><span>Dataset records</span><b>600</b></div><div class="about-row"><span>Dataset columns</span><b>8</b></div><div class="about-row"><span>Missing data noted</span><b>67 in internet_service</b></div>
+          <div class="tech-stack"><span>Python</span><span>Pandas</span><span>NumPy</span><span>Matplotlib</span><span>Seaborn</span><span>Jupyter</span></div>
+          <div class="about-footer">Built as a companion dashboard for the analysis notebook.</div>
+        </article>
+      </section>
+      <footer>Customer Churn Investigation <span>·</span> Interactive project dashboard</footer>
+    </main>
   </div>
-</header>
-<main class="wrap">
-  <section>
-    <h2>Project at a glance</h2>
-    <p class="muted">The notebook analysis reports the following customer counts and churn rate.</p>
-    <div class="stats">
-      <div class="stat"><strong>600</strong><span>Total customer records</span></div>
-      <div class="stat"><strong>275</strong><span>Customers recorded as churned</span></div>
-      <div class="stat"><strong>45.83%</strong><span>Overall churn rate</span></div>
-    </div>
-  </section>
-
-  <section>
-    <h2>Project objectives</h2>
-    <div class="grid">
-      <div class="panel"><h3>Understand the data</h3><p class="muted">Inspect the dataset structure, columns, data types and summary statistics.</p></div>
-      <div class="panel"><h3>Examine data quality</h3><p class="muted">Check missing values and duplicate records before interpreting the data.</p></div>
-      <div class="panel"><h3>Explore churn</h3><p class="muted">Summarize customer churn and consider business areas for further investigation.</p></div>
-    </div>
-  </section>
-
-  <section>
-    <h2>Dataset overview</h2>
-    <div class="panel">
-      <p>The notebook describes a dataset with <strong>600 records</strong> and <strong>8 columns</strong>. The fields include customer ID, tenure months, monthly charges, contract type, internet service, technical support, churn status and churn flag.</p>
-      <div class="notice"><strong>Data-quality note:</strong> The notebook inspection identified 67 missing values in the <code>internet_service</code> column. This should be considered when interpreting analyses involving that field.</div>
-    </div>
-  </section>
-
-  <section>
-    <h2>Tools used</h2>
-    <div class="panel">
-      <p>Python · Jupyter Notebook · Pandas · NumPy · Matplotlib · Seaborn</p>
-    </div>
-  </section>
-
-  <section>
-    <h2>Recommendations to investigate</h2>
-    <div class="panel">
-      <ul>
-        <li>Monitor customers who may be at higher risk of leaving.</li>
-        <li>Review customer contract preferences.</li>
-        <li>Evaluate the quality of technical support.</li>
-        <li>Investigate customer concerns about pricing.</li>
-        <li>Monitor customer satisfaction over time.</li>
-      </ul>
-      <p class="muted">These are suggested business follow-up areas, not proven causes of churn.</p>
-    </div>
-  </section>
-
-  <section>
-    <h2>Project files</h2>
-    <div class="panel">
-      <ul>
-        <li><a href="Customer_Churn_Investigation.ipynb">Jupyter Notebook</a></li>
-        <li><a href="Customer_Churn_Ready_Made_Submission.zip">Prepared project documents (ZIP)</a></li>
-        <li><a href="README.md">README</a></li>
-      </ul>
-      <p class="muted">If a file link does not open, check that the file has been uploaded to the same GitHub repository and that its filename matches exactly.</p>
-    </div>
-  </section>
-</main>
-<footer>Customer Churn Investigation · Student project portfolio</footer>
+  <script src="app.js"></script>
 </body>
 </html>
